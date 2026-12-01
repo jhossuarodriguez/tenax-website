@@ -361,10 +361,33 @@ const seeds: ProjectSeed[] = [
     fotos: ['nave-industrial-6', 'nave-industrial-1', 'nave-industrial-4', 'nave-industrial-5', 'nave-industrial-7', 'nave-industrial-3'],
   },
   {
+    // Canva, pág. 28: texto de la captura de Tenax; las fotos se mantienen.
     slug: 'nave-fabrica-plasticos',
     category: 'industrial',
     servicio: 'naves-industriales',
-    body: ['Estructura de columnas y vigas de hormigón armado y cerramiento de la nave de producción de una fábrica de plásticos.'],
+    title: 'Nave metálica industrial de dos niveles',
+    lead: 'Construcción de nave metálica de dos niveles destinada al alojamiento de maquinaria industrial.',
+    body: [
+      'El proyecto comprende la construcción de una edificación industrial de dos niveles, con una altura estructural de 10 metros, distribuida en 6 metros para el primer nivel y 4 metros para el segundo.',
+      'La estructura principal está conformada por ocho columnas de perfiles W12×65 en el primer nivel y W12×26 en el segundo, integradas mediante vigas transversales W18×50 y W12×26, vigas longitudinales W12×26 y viguetas de piso W10×22.',
+      'El sistema de entrepiso incorpora una superficie de Metaldeck de 113.40 m², malla de refuerzo y losa de hormigón de 15 cm de espesor.',
+      'La infraestructura contempla cimentaciones mediante zapatas y pedestales de hormigón, placas base, pernos de anclaje y mortero de nivelación bajo columnas metálicas.',
+      'La envolvente de la edificación se completa mediante cubierta y cerramientos de aluzinc, correas metálicas, puertas galvanizadas y un sistema de evacuación de aguas pluviales mediante canaletas y bajantes.',
+    ],
+    closing: [
+      'La configuración estructural responde a la necesidad de disponer de dos niveles funcionales para maquinaria industrial. La utilización de perfiles W12×65 y W18×50 en el primer nivel permite conformar la estructura de soporte del entrepiso, mientras que el sistema de viguetas W10×22 y losa sobre Metaldeck distribuye las cargas hacia las vigas principales, columnas y cimentaciones.',
+    ],
+    specs: [
+      { label: 'Uso de la edificación', value: 'Alojamiento de maquinaria industrial' },
+      { label: 'Número de niveles', value: '2 niveles' },
+      { label: 'Altura estructural', value: '10 metros (6 m + 4 m)' },
+      { label: 'Sistema estructural', value: 'Perfiles laminados de acero tipo W' },
+      { label: 'Cimentación', value: 'Zapatas y pedestales de hormigón' },
+      { label: 'Área de entrepiso', value: '113.40 m²' },
+      { label: 'Sistema de entrepiso', value: 'Metaldeck y losa de hormigón de 15 cm' },
+      { label: 'Cubierta', value: 'Aluzinc sobre correas metálicas de 8"' },
+      { label: 'Cerramiento', value: 'Aluzinc natural calibre 26' },
+    ],
     fotos: ['nave-fabrica-plasticos-2', 'nave-fabrica-plasticos-1'],
   },
   {
