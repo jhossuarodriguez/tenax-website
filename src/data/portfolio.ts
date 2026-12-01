@@ -428,7 +428,8 @@ const seeds: ProjectSeed[] = [
       { label: 'Control técnico', value: 'Ingeniería y topografía' },
       { label: 'Año de referencia', value: '2025' },
     ],
-    fotos: ['nivelacion-terreno-2', 'nivelacion-terreno-3', 'nivelacion-terreno-1'],
+    // Portada y panorámica; luego las tres fotos del Canva en el proceso constructivo, en su orden.
+    fotos: ['nivelacion-terreno-2', 'nivelacion-terreno-3', 'nivelacion-terreno-2', 'nivelacion-terreno-1', 'nivelacion-terreno-3'],
   },
   {
     slug: 'colocacion-hormigon',
