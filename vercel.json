@@ -51,6 +51,11 @@
             "source": "/proyectos/industrial/nivelacion-terreno/",
             "destination": "/proyectos/comercial/nivelacion-terreno/",
             "permanent": true
+        },
+        {
+            "source": "/proyectos/institucional-educativo/techo-policarbonato/",
+            "destination": "/proyectos/comercial/techo-policarbonato/",
+            "permanent": true
         }
     ],
     "headers": [

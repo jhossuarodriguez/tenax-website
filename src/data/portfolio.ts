@@ -486,8 +486,9 @@ const seeds: ProjectSeed[] = [
     fotos: ['techo-tijerillas-1', 'techo-tijerillas-2'],
   },
   {
+    // Proyecto comercial, no educativo (corrección de Tenax).
     slug: 'techo-policarbonato',
-    category: 'institucional-educativo',
+    category: 'comercial',
     servicio: 'estructura-metalica',
     body: [
       'Techo curvo de policarbonato sobre arcos metálicos en un pasillo de acceso: deja pasar la luz natural y protege de la lluvia y los rayos UV.',
