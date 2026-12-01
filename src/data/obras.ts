@@ -350,6 +350,16 @@ export const obraPhotos = {
     location: 'Matanzas, Baní',
     alt: 'Vista aérea de la nave terminada, con techo blanco y paredes verdes, junto a su parqueo asfaltado',
   },
+  nave_empaque_mango_bani_2: {
+    title: 'Estructura metálica para nave de empaque de mangos',
+    location: 'Baní, Peravia',
+    alt: 'Vista aérea de la nave de cubierta blanca y paredes verdes entre cultivos, con las montañas de Baní al fondo',
+  },
+  nave_empaque_mango_bani_3: {
+    title: 'Estructura metálica para nave de empaque de mangos',
+    location: 'Baní, Peravia',
+    alt: 'Vista panorámica de la nave agroindustrial terminada, con su cubierta de aluzinc y el parqueo a un lado',
+  },
   'container-yard-haina': {
     title: 'Pavimento de container yard',
     location: 'Haina',

@@ -468,13 +468,39 @@ const seeds: ProjectSeed[] = [
 
   // Agroindustrial
   {
+    // Canva, pág. 37: texto de la captura de Tenax. La portada se mantiene; la panorámica va a todo el ancho y la otra
+    // vista aérea antes de la foto del montaje.
     slug: 'nave-acopio-mango-bani',
     category: 'agroindustrial',
     servicio: 'naves-industriales',
-    title: 'Nave para acopio y exportación de mango',
-    body: ['Montaje de pórticos de acero a dos aguas sobre cimentación de hormigón armado para una nave de acopio, almacenamiento y operación logística.'],
-    // La aérea de la nave terminada va primero: es la portada de la ficha y la foto de la portada del sitio.
-    fotos: ['nave-mango-bani-aerea', 'nave-industrial-bani'],
+    title: 'Estructura metálica para nave de empaque de mangos',
+    location: 'Baní, Peravia',
+    lead: 'Fabricación y montaje de estructura metálica para instalaciones agroindustriales destinadas al empaque de mangos.',
+    body: [
+      'El proyecto comprende el suministro, fabricación, transporte y montaje de la estructura metálica de una nave destinada al empaque de mangos, ubicada en Baní, provincia Peravia.',
+      'La estructura principal está conformada por columnas de perfiles W8×31, vigas principales W16×36 y W14×26, y vigas secundarias W10×19, W10×15 y W8×10, integradas mediante conexiones soldadas y empernadas.',
+      'El sistema de fijación a los pedestales incorpora placas base de acero y pernos de anclaje de una pulgada de diámetro. La estructura secundaria de cubierta comprende correas tipo Z de 8 pulgadas, tirillas y tensores de acero.',
+      'La cubierta está conformada por láminas de aluzinc natural calibre 26, complementadas con cumbreras, canaletas metálicas y bajantes pluviales de PVC.',
+      'Los elementos de acero contemplan un tratamiento de protección superficial mediante base anticorrosiva y terminación en esmalte convencional.',
+    ],
+    closing: [
+      'La configuración estructural de la nave establece una distribución de cargas desde la cubierta de aluzinc hacia las correas tipo Z, las vigas secundarias y principales, y las columnas W8×31. Las placas base y los pernos de anclaje constituyen la conexión entre la superestructura metálica y los pedestales de cimentación, mientras que las tirillas y los tensores contribuyen a la estabilidad de la estructura secundaria de cubierta.',
+    ],
+    specs: [
+      { label: 'Uso de la edificación', value: 'Empaque de productos agrícolas' },
+      { label: 'Sistema estructural', value: 'Perfiles laminados de acero tipo W' },
+      { label: 'Columnas', value: 'W8×31' },
+      { label: 'Vigas principales', value: 'W16×36 y W14×26' },
+      { label: 'Vigas secundarias', value: 'W10×19, W10×15 y W8×10' },
+      { label: 'Placas base', value: '15" × 11" × 1"' },
+      { label: 'Pernos de anclaje', value: 'Ø 1"' },
+      { label: 'Sistema de conexión', value: 'Uniones soldadas y empernadas con pernos A325' },
+      { label: 'Estructura secundaria de cubierta', value: 'Correas tipo Z de 8"' },
+      { label: 'Cubierta', value: 'Aluzinc natural calibre 26' },
+      { label: 'Protección superficial', value: 'Base anticorrosiva y esmalte convencional' },
+      { label: 'Año de referencia', value: '2018' },
+    ],
+    fotos: ['nave-mango-bani-aerea', 'nave_empaque_mango_bani_3', 'nave_empaque_mango_bani_2', 'nave-industrial-bani'],
   },
 
   // Institucional y educativo
