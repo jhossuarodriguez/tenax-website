@@ -405,14 +405,29 @@ const seeds: ProjectSeed[] = [
     fotos: ['movimiento-tierra-pavimento-1'],
   },
   {
-    // Canva, pág. 32: pasa de Industrial a Comercial, con título, ubicación y portada nuevos. PENDIENTE: el texto de la
-    // ficha técnica (ilegible en la miniatura del diseño).
+    // Canva, pág. 32: pasa de Industrial a Comercial, con portada nueva y el texto de la captura de Tenax.
     slug: 'nivelacion-terreno',
     category: 'comercial',
     servicio: 'movimiento-tierra',
     title: 'Adecuación y nivelación de terreno para instalaciones comerciales',
-    location: 'Santiago de los Caballeros',
-    body: ['Nivelación y compactación con rodillo vibratorio de una explanada amplia, lista para recibir el pavimento.'],
+    location: 'Autopista Juan Pablo Duarte, km 5, Santiago',
+    lead: 'Movimiento de tierras y acondicionamiento de una superficie de 7,300 m² para instalaciones comerciales.',
+    body: [
+      'El proyecto comprende la adecuación y nivelación del terreno ubicado en el área posterior de unas instalaciones comerciales del sector automotriz, en la autopista Juan Pablo Duarte, Santiago.',
+      'El alcance contempla el desbroce de la capa vegetal en una superficie de 7,300 m² y la excavación de 4,745 m³ de material no clasificado, incluyendo su retiro y transporte hacia zonas de disposición.',
+      'Los trabajos incorporan el acarreo de material de préstamo para el acondicionamiento del terreno, apoyados por labores de ingeniería y topografía para el control de niveles y la conformación de la superficie.',
+    ],
+    closing: [
+      'La adecuación del terreno contempla un volumen de excavación equivalente a 0.65 m³ por cada metro cuadrado de superficie intervenida. La combinación de cortes, retiro de material y aporte de material de préstamo, bajo control topográfico, permite ajustar la configuración del terreno a las cotas requeridas para su posterior aprovechamiento comercial.',
+    ],
+    specs: [
+      { label: 'Área de intervención', value: '7,300 m²' },
+      { label: 'Volumen de excavación', value: '4,745 m³ en estado natural' },
+      { label: 'Tipo de excavación', value: 'Material no clasificado' },
+      { label: 'Distancia de acarreo', value: '5 km' },
+      { label: 'Control técnico', value: 'Ingeniería y topografía' },
+      { label: 'Año de referencia', value: '2025' },
+    ],
     fotos: ['nivelacion-terreno-2', 'nivelacion-terreno-3', 'nivelacion-terreno-1'],
   },
   {
