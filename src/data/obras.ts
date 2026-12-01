@@ -335,6 +335,11 @@ export const obraPhotos = {
     location: 'Villa Mella',
     alt: 'Nave de lámina metálica con mercancía y un camión de carga en el patio',
   },
+  nave_ceramitejas_villa_mella_2: {
+    title: 'Nave industrial para uso comercial',
+    location: 'Villa Mella',
+    alt: 'Vista panorámica de la nave de lámina metálica sobre columnas de acero, con montacargas y mercancía paletizada debajo',
+  },
   'supermercado-villa-mella': {
     title: 'Nave industrial para supermercado',
     location: 'Villa Mella',

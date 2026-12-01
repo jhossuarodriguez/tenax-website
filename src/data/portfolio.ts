@@ -153,13 +153,34 @@ const seeds: ProjectSeed[] = [
     fotos: ['comercial_armadura_en_losa_para_edificio_corporativo_en_punta_cana_3', 'comercial_armadura_en_losa_para_edificio_corporativo_en_punta_cana', 'comercial_armadura_en_losa_para_edificio_corporativo_en_punta_cana_2', 'comercial_armadura_en_losa_para_edificio_corporativo_en_punta_cana_4'],
   },
   {
+    // Texto de la ficha técnica de Tenax; la portada se mantiene.
     slug: 'nave-comercial-ceramitejas-villa-mella',
     category: 'comercial',
     servicio: 'naves-industriales',
     title: 'Nave industrial para uso comercial Ceramitejas II',
     location: 'Villa Mella',
-    body: ['Nave industrial de estructura metálica y cerramiento de lámina para uso comercial en Villa Mella.'],
-    fotos: ['nave-ceramitejas-villa-mella'],
+    lead: 'Fabricación y montaje de estructura de acero para nave de uso industrial.',
+    body: [
+      'El proyecto comprende la fabricación e instalación de una estructura metálica industrial, conformada por columnas de perfiles W18×50 y vigas de perfiles W10×12, W21×55 y W21×44.',
+      'El sistema estructural incorpora placas base, pernos de anclaje, placas de conexión, casquillos y uniones empernadas, complementados con perfiles tubulares HSS, tornapuntas y tensores.',
+      'La estructura secundaria está conformada por correas tipo Z de 8 pulgadas, calibre 14, destinadas al soporte de la cubierta de aluzinc natural calibre 26.',
+      'La intervención incluye la instalación de cumbreras, cubrefaltas, canaletas y bajantes para la evacuación de aguas pluviales, integrando los componentes estructurales y de cubierta de la nave industrial.',
+    ],
+    closing: [
+      'La configuración estructural de la nave combina perfiles laminados de sección W con elementos tubulares HSS y sistemas de arriostramiento. Las correas tipo Z conforman la estructura secundaria de cubierta y transmiten sus cargas hacia las vigas principales, mientras que las placas base y los pernos de anclaje vinculan las columnas metálicas con la infraestructura de soporte.',
+    ],
+    specs: [
+      { label: 'Sistema estructural', value: 'Perfiles de acero estructural' },
+      { label: 'Columnas', value: 'W18×50' },
+      { label: 'Vigas estructurales', value: 'W10×12, W21×55 y W21×44' },
+      { label: 'Perfiles complementarios', value: 'HSS 4" × ¼"' },
+      { label: 'Estructura secundaria', value: 'Correas tipo Z de 8", calibre 14' },
+      { label: 'Sistema de conexión', value: 'Placas metálicas y uniones empernadas' },
+      { label: 'Pernos de anclaje', value: '¾" y 1¼"' },
+      { label: 'Cubierta', value: 'Aluzinc natural, calibre 26' },
+      { label: 'Drenaje pluvial', value: 'Canaletas y bajantes' },
+    ],
+    fotos: ['nave-ceramitejas-villa-mella', 'nave_ceramitejas_villa_mella_2'],
   },
   {
     slug: 'nave-comercial-supermercado-villa-mella',
