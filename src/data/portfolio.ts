@@ -419,10 +419,32 @@ const seeds: ProjectSeed[] = [
     fotos: ['colocacion-hormigon-2', 'colocacion-hormigon-1'],
   },
   {
+    // Canva, pág. 29: texto leído de la miniatura del diseño (borrosa). PENDIENTE: confirmar cifras y el modelo de la
+    // geomalla con Tenax.
     slug: 'muro-contencion-ab',
     category: 'industrial',
     servicio: 'muros-contencion',
-    body: ['Muro curvo de bloques segmentados tipo AB, apilados sin mortero, con relleno compactado detrás para contener el talud.'],
+    title: 'Muro de contención mediante sistema AB Wall',
+    lead: 'Construcción de muro de contención de 110 metros de longitud mediante un sistema modular de suelo reforzado.',
+    body: [
+      'El proyecto comprende la construcción de un muro de contención mediante el sistema AB Wall, con una altura total de 7.20 metros, incluyendo zapata, destinado a la contención de rellenos en instalaciones industriales.',
+      'El sistema constructivo combina bloques modulares de hormigón con geomallas de refuerzo MacGrid, integradas al terreno para conformar una masa de suelo reforzado.',
+      'La intervención contempla el replanteo topográfico, la conformación de una base de nivelación de hormigón, la instalación progresiva de bloques y geosintéticos, así como la compactación de la zona reforzada detrás del paramento.',
+      'El sistema de drenaje incorpora grava, geotextil filtrante y tubería MacPipe de 4 pulgadas, destinados a facilitar la evacuación del agua y limitar la acumulación de presiones hidrostáticas detrás del muro.',
+    ],
+    closing: [
+      'A diferencia de los muros convencionales de hormigón armado, el sistema AB Wall basa su funcionamiento en la interacción entre el suelo compactado y las geomallas de refuerzo. Estas movilizan esfuerzos de tensión dentro de la masa de suelo, mientras que los bloques modulares conforman el paramento exterior. La estabilidad del conjunto depende de la configuración de los refuerzos, las condiciones de compactación y el funcionamiento del sistema de drenaje posterior.',
+    ],
+    specs: [
+      { label: 'Sistema constructivo', value: 'AB Wall — suelo reforzado con geomallas' },
+      { label: 'Altura total', value: '7.20 m, incluyendo zapata' },
+      { label: 'Longitud', value: '110 m' },
+      { label: 'Paramento', value: 'Bloques modulares de hormigón' },
+      { label: 'Sistema de refuerzo', value: 'Geomallas MacGrid' },
+      { label: 'Sistema de drenaje', value: 'Grava, geotextil y tubería MacPipe de 4"' },
+      { label: 'Base de nivelación', value: 'Hormigón' },
+      { label: 'Control técnico', value: 'Topografía y ensayos de compactación' },
+    ],
     fotos: ['muro-contencion-ab-1', 'muro-contencion-ab-2'],
   },
   {
