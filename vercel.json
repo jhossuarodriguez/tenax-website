@@ -46,6 +46,11 @@
             "source": "/archivos/:path*/",
             "destination": "/",
             "permanent": true
+        },
+        {
+            "source": "/proyectos/industrial/nivelacion-terreno/",
+            "destination": "/proyectos/comercial/nivelacion-terreno/",
+            "permanent": true
         }
     ],
     "headers": [

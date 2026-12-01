@@ -405,11 +405,15 @@ const seeds: ProjectSeed[] = [
     fotos: ['movimiento-tierra-pavimento-1'],
   },
   {
+    // Canva, pág. 32: pasa de Industrial a Comercial, con título, ubicación y portada nuevos. PENDIENTE: el texto de la
+    // ficha técnica (ilegible en la miniatura del diseño).
     slug: 'nivelacion-terreno',
-    category: 'industrial',
+    category: 'comercial',
     servicio: 'movimiento-tierra',
+    title: 'Adecuación y nivelación de terreno para instalaciones comerciales',
+    location: 'Santiago de los Caballeros',
     body: ['Nivelación y compactación con rodillo vibratorio de una explanada amplia, lista para recibir el pavimento.'],
-    fotos: ['nivelacion-terreno-3', 'nivelacion-terreno-1', 'nivelacion-terreno-2'],
+    fotos: ['nivelacion-terreno-2', 'nivelacion-terreno-3', 'nivelacion-terreno-1'],
   },
   {
     slug: 'colocacion-hormigon',
