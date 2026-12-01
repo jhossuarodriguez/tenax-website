@@ -481,11 +481,36 @@ const seeds: ProjectSeed[] = [
     ],
   },
   {
+    // Canva, pág. 27: texto de la captura de Tenax; portada, foto aérea y proceso constructivo se mantienen.
     slug: 'puente-alcantarillado',
     category: 'puentes',
     servicio: 'puentes-alcantarillados',
+    title: 'Cruce vehicular y alcantarillado – El Soco',
+    location: 'El Soco, San Pedro de Macorís',
+    lead: 'Construcción de cruce vehicular de 222 metros lineales mediante terraplén compactado, pavimento rígido y alcantarillado transversal.',
     body: [
-      'Paso vehicular sobre un cauce con batería de tubos de hormigón armado, cabezales y aletas de hormigón, relleno compactado y rodadura de grava.',
+      'El proyecto comprende la adecuación de un cruce de cañada en El Soco, San Pedro de Macorís, mediante la construcción de infraestructura vial destinada a garantizar la continuidad del tránsito vehicular y del flujo hidráulico del cauce.',
+      'La intervención contempla la preparación de la subrasante, excavaciones mecánicas y conformación de terraplenes mediante la colocación y compactación de material en capas de espesor no superior a 30 cm, con densidades especificadas del 95 % y 98 % del Proctor Modificado.',
+      'La superficie de rodadura está conformada por una losa de hormigón de resistencia f′c = 250 kg/cm², con un espesor promedio de 15 cm y malla de refuerzo de acero de 100 × 100 × 5 mm.',
+      'El sistema de alcantarillado transversal incorpora seis tuberías de hormigón armado de 48 pulgadas de diámetro, conforme a la norma ASTM C76 Clase III, complementadas con lechos de asiento, losas y cabezales de hormigón armado.',
+      'Los trabajos incluyen la protección de taludes mediante mortero reforzado, malla de acero, bastones de anclaje y dentellones de hormigón empedrado, así como la instalación de elementos de señalización y balizamiento lateral.',
+    ],
+    closing: [
+      'La configuración del cruce mediante una batería de seis conductos de hormigón armado permite mantener la continuidad hidráulica del cauce bajo el terraplén vial. Los cabezales de hormigón delimitan los extremos del alcantarillado, mientras que la protección de taludes con mortero reforzado y dentellones está destinada a reducir los procesos de erosión y socavación. El pavimento rígido distribuye las cargas vehiculares sobre las capas de material compactado que conforman el terraplén.',
+    ],
+    specs: [
+      { label: 'Longitud del vial', value: '222 metros lineales' },
+      { label: 'Superficie de intervención', value: '888 m²' },
+      { label: 'Volumen de terraplén', value: '896.49 m³' },
+      { label: 'Sistema de pavimentación', value: 'Pavimento rígido de hormigón armado' },
+      { label: 'Espesor del pavimento', value: '15 cm promedio' },
+      { label: 'Resistencia del hormigón', value: 'f′c = 250 kg/cm²' },
+      { label: 'Sistema de drenaje transversal', value: '6 tuberías de hormigón armado de Ø 48"' },
+      { label: 'Norma de tuberías', value: 'ASTM C76, Clase III' },
+      { label: 'Protección de taludes', value: 'Mortero reforzado de 7 cm de espesor' },
+      { label: 'Pendiente de taludes', value: '1.5H:1V' },
+      { label: 'Compactación especificada', value: '95 % y 98 % Proctor Modificado' },
+      { label: 'Año de referencia', value: '2023' },
     ],
     fotos: [
       'puente-alcantarillado-3',
