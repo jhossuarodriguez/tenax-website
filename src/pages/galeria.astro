@@ -8,7 +8,7 @@ import { galleryPage } from '@/data/gallery';
 const { seo, hero, photos, band } = galleryPage;
 ---
 
-<BaseLayout title={seo.title} description={seo.description} breadcrumbs={hero.breadcrumbs}>
+<BaseLayout title={seo.title} description={seo.description} breadcrumbs={hero.breadcrumbs} pageType="CollectionPage">
   <PageHero {...hero} />
   <div class="text-ink">
     <GalleryGrid photos={photos} />

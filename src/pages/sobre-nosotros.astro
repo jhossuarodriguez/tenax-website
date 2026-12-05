@@ -8,7 +8,7 @@ import AboutSafety from '@/components/about/AboutSafety.astro';
 import { aboutPage } from '@/data/about';
 ---
 
-<BaseLayout title={aboutPage.seo.title} description={aboutPage.seo.description} breadcrumbs={aboutPage.hero.breadcrumbs}>
+<BaseLayout title={aboutPage.seo.title} description={aboutPage.seo.description} breadcrumbs={aboutPage.hero.breadcrumbs} pageType="AboutPage">
   <!-- Diseño de Tenax en Canva (pág. 19): banner, "¿Quiénes somos?" con "Nuestro equipo" y la banda de sectores. -->
   <PageBanner banner={aboutPage.hero} />
   <AboutIntro data={aboutPage.intro} breadcrumbs={aboutPage.hero.breadcrumbs} />

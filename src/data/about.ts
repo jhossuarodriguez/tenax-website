@@ -28,13 +28,27 @@ const portrait = async (file: string, alt: string): Promise<ImageAsset> => {
 const faqs: AboutFaqItem[] = [
   {
     question: '¿Qué servicios de construcción ofrecen?',
-    intro: 'Ofrecemos servicios completos de construcción incluyendo edificaciones residenciales, comerciales, remodelaciones, y proyectos de infraestructura.',
+    intro:
+      'Construimos naves industriales y estructuras metálicas, hacemos movimiento de tierras y nivelación, pavimentos de hormigón y adoquines, obras de hormigón armado, muros de contención, cunetas, puentes y alcantarillados, reforzamiento estructural (retrofit), garitas de control de acceso y vallado perimetral, para clientes industriales, comerciales, logísticos, agroindustriales y de energía.',
     points: [],
     open: true,
   },
   {
+    question: '¿En qué zonas de la República Dominicana trabajan?',
+    intro:
+      'En todo el país, desde nuestra oficina en Piantini, Santo Domingo. Hemos ejecutado obras en el Gran Santo Domingo, Haina, Caucedo, Baní, Santiago, San Pedro de Macorís, Sabana de la Mar, Punta Cana y Las Terrenas, Samaná.',
+    points: [],
+  },
+  {
+    question: '¿Tienen maquinaria propia?',
+    intro:
+      'Sí. Trabajamos con flota propia: excavadoras, motoniveladora, rodillos compactadores, minicargador, camiones volteo, manipuladores telescópicos, camión hormigonera, hormigonera autocargable, bombas de hormigón y equipos auxiliares como compresor, plantas eléctricas y torre de iluminación.',
+    points: [],
+  },
+  {
     question: '¿Cuánto tiempo toma completar un proyecto?',
-    intro: 'El tiempo varía según la complejidad del proyecto. Proyectos residenciales típicamente toman 3-6 meses, mientras que proyectos comerciales pueden tomar 6-12 meses.',
+    intro:
+      'Depende del tipo de obra, del área y de los permisos que requiera. Definimos el plazo con cada cliente al preparar la propuesta, a partir de los planos y de una visita al terreno.',
     points: [],
   },
   {

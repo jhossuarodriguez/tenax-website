@@ -1,24 +1,46 @@
 ---
 import '@/styles/global.css';
 import { site } from '@/data/site';
-import { breadcrumbSchema, siteSchema } from '@/data/schema';
+import { breadcrumbSchema, siteSchema, webPageSchema } from '@/data/schema';
 import type { SeoMeta } from '@/types';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import FloatingWidgets from '@/components/layout/FloatingWidgets.astro';
+import Analytics from '@/components/layout/Analytics.astro';
 
 type Props = SeoMeta;
 
-const { title, description = site.description, breadcrumbs, schema, noindex = false } = Astro.props;
-const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+const { title, description = site.description, breadcrumbs, schema, pageType, pageImage, noindex = false } = Astro.props;
+// Google corta el título hacia los 60 caracteres: si con la marca completa no cabe, se usa la forma corta "Tenax".
+const TITLE_MAX = 60;
+const fullTitle =
+  title === site.name ? title : `${title} | ${title.length + site.name.length + 3 <= TITLE_MAX ? site.name : site.shortName}`;
 
 // `site` viene de astro.config.mjs; sin él no hay URL absolutas para el canónico ni para Open Graph.
 const base = Astro.site!;
 const canonical = new URL(Astro.url.pathname, base).href;
 const ogImage = new URL(site.ogImage, base).href;
+const isHome = Astro.url.pathname === '/';
+const webPage = webPageSchema(
+  {
+    url: canonical,
+    title: fullTitle,
+    description,
+    type: pageType ?? (isHome ? 'WebPage' : undefined),
+    image: pageImage,
+    hasBreadcrumb: Boolean(breadcrumbs),
+    aboutOrganization: isHome || pageType === 'AboutPage',
+  },
+  base,
+);
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [...siteSchema(base), ...(breadcrumbs ? [breadcrumbSchema(breadcrumbs, base)] : []), ...(schema ? [schema] : [])],
+  '@graph': [
+    ...siteSchema(base),
+    ...(noindex ? [] : [webPage]),
+    ...(breadcrumbs ? [breadcrumbSchema(breadcrumbs, base, canonical)] : []),
+    ...(schema ? [schema] : []),
+  ],
 };
 ---
 
@@ -45,6 +67,7 @@ const jsonLd = {
     <link rel="icon" href={site.favicon.small} sizes="32x32" />
     <link rel="icon" href={site.favicon.large} sizes="192x192" />
     <link rel="apple-touch-icon" href={site.favicon.apple} />
+    <Analytics />
 
     <!--
       Fuentes locales (@font-face en global.css). Se precargan las siete: el navegador las pide todas en la

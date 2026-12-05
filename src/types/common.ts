@@ -44,6 +44,8 @@ export interface ContactInfo {
   /** Horario de atención. */
   hours: string;
   mapsUrl: string;
+  /** Enlace estable a la ficha de Google Business Profile (por su CID): va en sameAs y hasMap del JSON-LD. */
+  googleProfileUrl: string;
   mapEmbedUrl: string;
 }
 
@@ -52,6 +54,9 @@ export interface BusinessInfo {
   legalName: string;
   streetAddress: string;
   locality: string;
+  postalCode: string;
+  /** Provincia (addressRegion): Piantini está en el Distrito Nacional. */
+  region: string;
   /** Código ISO del país. */
   country: string;
   /** Coordenadas de la ficha de Google Business Profile. */
@@ -63,6 +68,8 @@ export interface BusinessInfo {
 
 export interface SiteConfig {
   name: string;
+  /** Marca corta para los títulos largos de pestaña. */
+  shortName: string;
   description: string;
   /** Imagen para redes sociales (Open Graph): JPG de 1200x630, porque varias redes no leen AVIF. */
   ogImage: string;
@@ -110,6 +117,10 @@ export interface SeoMeta {
   breadcrumbs?: Breadcrumb[];
   /** JSON-LD propio de la página, además del de la empresa. */
   schema?: Record<string, unknown>;
+  /** Tipo schema.org de la página (WebPage por defecto): AboutPage, ContactPage, CollectionPage… */
+  pageType?: string;
+  /** Imagen principal de la página (primaryImageOfPage), con ruta relativa al sitio. */
+  pageImage?: { src: string; alt?: string; width?: number; height?: number };
   noindex?: boolean;
 }
 

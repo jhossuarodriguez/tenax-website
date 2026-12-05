@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import type { EquipmentPageData, Machine, MachineCategory } from '@/types';
+import type { EquipmentPageData, Machine, MachineCategory, Service } from '@/types';
 import { imageVersions } from '@/data/images';
 import { machineSheets } from '@/data/machine-sheets';
 import { services } from '@/data/services';
@@ -64,6 +64,35 @@ const machines = await Promise.all([
   machine('Planta eléctrica', 'Olympia 40 kVA (2010)', 'planta_electrica_olympia_40_kva_2010', 'auxiliares'),
   machine('Planta eléctrica', 'Olympian 125 kVA', 'planta_electrica_olympian_125_kva', 'auxiliares'),
 ]);
+
+/**
+ * Qué equipos de la lista de cada servicio (services.ts) corresponden a cada tipo de máquina. Sirve para enlazar las
+ * fichas técnicas con los servicios y al revés. `extra` añade servicios que la lista no nombra pero donde la máquina
+ * trabaja (la motoniveladora en la nivelación y en la base de pavimentos). Los equipos auxiliares no se enlazan.
+ */
+const machineServiceMatch: Record<string, { pattern?: RegExp; extra?: string[] }> = {
+  Excavadora: { pattern: /(^|\s)excavadoras/i },
+  Motoniveladora: { extra: ['movimiento-tierra', 'pavimentos'] },
+  'Rodillo compactador': { pattern: /compactadores/i },
+  'Camión volteo': { pattern: /volteo/i },
+  'Minicargador frontal': { pattern: /cargadores/i },
+  'Manipulador telescópico': { pattern: /plataformas elevadoras/i },
+  'Camión hormigonera': { pattern: /hormigonera/i },
+  'Hormigonera autocargable': { pattern: /hormigonera|mezcladoras/i },
+  'Bomba de arrastre': { pattern: /bombas de hormigón/i },
+};
+
+/** Servicios en los que trabaja una máquina, en el orden de services.ts. */
+export const servicesForMachine = (m: Machine): Service[] => {
+  const match = machineServiceMatch[m.type];
+  if (!match) return [];
+  return services.filter(
+    (s) => match.extra?.includes(s.slug) || (match.pattern && (s.lists.find((l) => l.id === 'equipos')?.items ?? []).some((i) => match.pattern!.test(i))),
+  );
+};
+
+/** Máquinas de la flota que trabajan en un servicio. */
+export const machinesForService = (slug: string): Machine[] => machines.filter((m) => servicesForMachine(m).some((s) => s.slug === slug));
 
 /** Página de Equipos: la maquinaria de Tenax (Canva, pág. 31) y los equipos de cada servicio. */
 export const equipmentPage: EquipmentPageData = {

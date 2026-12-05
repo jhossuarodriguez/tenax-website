@@ -5,7 +5,10 @@ import ServiceHero from '@/components/services/ServiceHero.astro';
 import ServiceGallery from '@/components/services/ServiceGallery.astro';
 import ServiceSidebar from '@/components/services/ServiceSidebar.astro';
 import { getService, services } from '@/data/services';
+import ProjectTile from '@/components/projects/ProjectTile.astro';
 import { serviceSchema } from '@/data/schema';
+import { portfolio } from '@/data/portfolio';
+import { machinesForService } from '@/data/equipment';
 import type { Service } from '@/types';
 
 export const getStaticPaths = (() => services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
@@ -16,6 +19,13 @@ interface Props {
 
 const { service } = Astro.props;
 const related = service.related.map(getService).filter((s): s is Service => s !== undefined);
+// Obras del portafolio de este servicio (su "tipo de obra"): las primeras, las que tienen más datos y fotos.
+const WORKS_LIMIT = 6;
+const works = portfolio
+  .filter((p) => p.service.href === `/servicios/${service.slug}/`)
+  .sort((a, b) => b.body.length + b.specs.length + b.gallery.length - (a.body.length + a.specs.length + a.gallery.length))
+  .slice(0, WORKS_LIMIT);
+const fleet = machinesForService(service.slug);
 const collapse = service.collapseRailOnTablet;
 
 const sectionClass = [
@@ -25,11 +35,31 @@ const sectionClass = [
 const labelClass = 'mb-[1.6em] inline-block border-b-2 border-brand pb-[6px] text-[0.78rem] font-semibold text-ink uppercase';
 const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Servicios', href: '/servicios/' }, { label: service.title }];
 // La ubicación va en el título y la descripción para buscadores; el H1 visible se queda con el nombre del servicio.
-const seoTitle = `${service.title} en RD`;
+// Los títulos usan la búsqueda principal de cada servicio ("construcción de naves industriales", en minúscula).
+const seoTitles: Record<string, string> = {
+  'movimiento-tierra': 'Movimiento de tierras y nivelación en RD',
+  'naves-industriales': 'Construcción de naves industriales en RD',
+  'puentes-alcantarillados': 'Puentes y alcantarillados en RD',
+  pavimentos: 'Pavimentos de hormigón y adoquines en RD',
+  'hormigon-armado': 'Envarillado y vaciado de hormigón en RD',
+  'estructura-metalica': 'Estructuras metálicas en Santo Domingo',
+  retrofit: 'Retrofit y reforzamiento estructural en RD',
+  'muros-contencion': 'Muros de contención en RD',
+  cunetas: 'Cunetas y drenaje pluvial en RD',
+  'control-acceso': 'Garitas y control de acceso en RD',
+  'vallado-perimetral': 'Vallado perimetral en RD',
+};
+const seoTitle = seoTitles[service.slug] ?? `${service.title} en RD`;
 const seoDescription = `${service.tagline} En Santo Domingo y toda la República Dominicana.`;
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} breadcrumbs={breadcrumbs} schema={serviceSchema(service, Astro.site!)}>
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  breadcrumbs={breadcrumbs}
+  schema={serviceSchema(service, Astro.site!)}
+  pageImage={{ src: service.image.src, alt: service.image.alt }}
+>
   <div class="bg-[#f5f5f5] leading-[1.6rem] text-ink">
     <ServiceHero service={service} breadcrumbs={breadcrumbs} />
 
@@ -98,5 +128,49 @@ const seoDescription = `${service.tagline} En Santo Domingo y toda la República
         </div>
       </div>
     </div>
+
+    {
+      works.length > 0 && (
+        <section class="bg-white px-[24px] pt-[48px] pb-[56px]" aria-labelledby="obras-realizadas">
+          <div class="mx-auto max-w-[1080px]">
+            <div data-reveal class="mb-[24px] border-l-2 border-brand pl-[20px]">
+              <h2 id="obras-realizadas" class="text-[1.6rem] leading-[1.3]">
+                Obras realizadas
+              </h2>
+              <p class="mt-[4px] text-stone">Proyectos de {service.title.toLowerCase()} de Tenax Construction en la República Dominicana.</p>
+            </div>
+            <div data-reveal-children class="grid gap-[6px] sm:grid-cols-2 lg:grid-cols-3">
+              {works.map((p) => (
+                <ProjectTile href={p.href} image={p.cover} caption={p.title} meta={p.location ?? p.category.title} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      fleet.length > 0 && (
+        <section class="px-[24px] pt-[40px] pb-[56px]" aria-labelledby="maquinaria">
+          <div class="mx-auto max-w-[1080px]">
+            <h2 id="maquinaria" data-reveal class="mb-[16px] text-[1.3rem] leading-[1.3]">
+              Maquinaria propia para este servicio
+            </h2>
+            <ul data-reveal class="flex flex-wrap gap-[8px]">
+              {fleet.map((m) => (
+                <li>
+                  <a
+                    href={m.href}
+                    class="inline-flex min-h-[44px] items-center rounded-[3px] border border-[#dddddd] bg-white px-[14px] text-[0.95rem] text-ink hover:border-brand hover:text-brand-dark"
+                  >
+                    {m.type} {m.model}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
   </div>
 </BaseLayout>

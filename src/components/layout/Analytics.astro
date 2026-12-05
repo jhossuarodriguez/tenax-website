@@ -1,0 +1,43 @@
+---
+/**
+ * Google Analytics 4. Solo se activa si existe PUBLIC_GA_ID (p. ej. "G-XXXXXXXXXX") en las variables de entorno de
+ * Vercel; sin ella no se publica nada. gtag.js se pide cuando la página ya cargó, para no competir con el LCP.
+ *
+ * Conversiones que se registran:
+ * - click_call / click_whatsapp / click_email: clics en los enlaces tel:, wa.me y mailto: de cualquier página.
+ * - generate_lead: cotización enviada con éxito (lo dispara src/scripts/quote-form.ts).
+ */
+const id = import.meta.env.PUBLIC_GA_ID;
+---
+
+{
+  id && (
+    <script is:inline define:vars={{ id }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+
+      const load = () => {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+        document.head.appendChild(s);
+      };
+      const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
+      if (document.readyState === 'complete') idle(load);
+      else window.addEventListener('load', () => idle(load), { once: true });
+
+      // Contactos directos: llamada, WhatsApp y correo, con la página desde la que se hicieron.
+      document.addEventListener('click', (e) => {
+        const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        const name = href.startsWith('tel:') ? 'click_call' : href.includes('wa.me/') ? 'click_whatsapp' : href.startsWith('mailto:') ? 'click_email' : null;
+        if (name) window.gtag('event', name, { link_url: href, page_path: location.pathname });
+      });
+    </script>
+  )
+}

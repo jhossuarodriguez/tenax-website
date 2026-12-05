@@ -1,4 +1,4 @@
-import type { ImageAsset, PageHeroData } from '@/types/common';
+import type { ImageAsset, NavItem, PageHeroData } from '@/types/common';
 
 /** Estilo del distintivo de código (badge sobre la imagen y caja del kicker). */
 export type SectorBadgeVariant = 'signal' | 'caution' | 'steel' | 'ink' | 'outline';
@@ -16,6 +16,8 @@ export interface Sector {
   title: string;
   description: string;
   tags: string[];
+  /** Servicios y categorías de proyectos del sector (enlaces internos bajo la descripción). */
+  links: NavItem[];
   image: ImageAsset;
   badge: SectorBadgeVariant;
 }

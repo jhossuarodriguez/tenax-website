@@ -14,6 +14,8 @@ export type PortfolioCategoryId =
 export interface PortfolioCategory {
   id: PortfolioCategoryId;
   title: string;
+  /** Título de la pestaña, sin la marca (concuerda en plural: "Proyectos industriales en RD"). */
+  seoTitle: string;
   intro: string;
   href: string;
 }
@@ -30,6 +32,8 @@ export interface PortfolioProject {
   href: string;
   category: PortfolioCategory;
   title: string;
+  /** Título de la pestaña, sin la marca: corto (≤ 45 caracteres) y distinto del de su servicio. */
+  seoTitle: string;
   /** Sin el país; la ficha añade "República Dominicana". */
   location?: string;
   /** Tipo de obra: el servicio de Tenax al que corresponde. */
