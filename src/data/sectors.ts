@@ -1,4 +1,4 @@
-import type { ImageAsset, Sector, SectorBadgeVariant, SectorsPageData } from '@/types';
+import type { ImageAsset, NavItem, Sector, SectorBadgeVariant, SectorsPageData } from '@/types';
 import { obraThumb } from '@/data/obras';
 import { categoryLabels, projectPhotos, shortLocation, type ProjectCategory } from '@/data/projects';
 
@@ -12,6 +12,7 @@ interface SectorSeed {
   /** Foto de obra de "FOTOS TENAX" si la hay; si no, la del sitio anterior. */
   image: ImageAsset;
   badge: SectorBadgeVariant;
+  links: NavItem[];
 }
 
 /** Sectores = categorías de los proyectos de Tenax; las descripciones vienen de sus servicios y proyectos. */
@@ -25,6 +26,7 @@ const seeds: SectorSeed[] = [
       'Ejecución de trabajos de hincado de perfiles metálicos, ensamblaje y montaje de estructuras de soporte e instalación de módulos fotovoltaicos, con control de alineación, nivelación, inclinación y fijaciones conforme a las especificaciones técnicas del sistema.',
     image: obraThumb('parque-fotovoltaico-sabana-de-la-mar'),
     badge: 'signal',
+    links: [{ label: 'Proyectos de energía', href: '/proyectos/energia/' }],
   },
   {
     id: 'naves-industriales',
@@ -34,6 +36,10 @@ const seeds: SectorSeed[] = [
     description: 'Diseñamos, fabricamos e instalamos estructuras metálicas de alta calidad para proyectos industriales, comerciales y residenciales.',
     image: obraThumb('nave-industrial-3'),
     badge: 'caution',
+    links: [
+      { label: 'Construcción de naves industriales', href: '/servicios/naves-industriales/' },
+      { label: 'Proyectos industriales', href: '/proyectos/industrial/' },
+    ],
   },
   {
     id: 'pavimentos-cimentaciones',
@@ -43,6 +49,10 @@ const seeds: SectorSeed[] = [
     description: 'Ejecutamos obras de hormigón armado con los más altos estándares de calidad, desde cimentaciones hasta estructuras completas.',
     image: obraThumb('pavimento-1'),
     badge: 'steel',
+    links: [
+      { label: 'Pavimentos', href: '/servicios/pavimentos/' },
+      { label: 'Hormigón armado', href: '/servicios/hormigon-armado/' },
+    ],
   },
   {
     id: 'remodelaciones',
@@ -53,6 +63,10 @@ const seeds: SectorSeed[] = [
       'Ejecución de remodelaciones y adecuaciones de edificaciones existentes, incluyendo demoliciones controladas, modificaciones de distribución interior, intervenciones en elementos constructivos, trabajos de albañilería, revestimientos y terminaciones, conforme a las especificaciones técnicas y necesidades funcionales de cada espacio.',
     image: obraThumb('remodelaciones'),
     badge: 'ink',
+    links: [
+      { label: 'Reforzamiento estructural', href: '/servicios/retrofit/' },
+      { label: 'Estructuras metálicas', href: '/servicios/estructura-metalica/' },
+    ],
   },
 ];
 
@@ -68,6 +82,7 @@ export const sectors: Sector[] = seeds.map((s, i) => {
     title: s.title,
     description: s.description,
     tags: [...new Set(photos.map((p) => shortLocation(p.location)))],
+    links: s.links,
     image: s.image,
     badge: s.badge,
   };

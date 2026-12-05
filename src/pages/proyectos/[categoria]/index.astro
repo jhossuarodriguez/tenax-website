@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
 import ProjectTile from '@/components/projects/ProjectTile.astro';
 import { categories, projectsIn } from '@/data/portfolio';
+import { fitDescription } from '@/lib/seo';
 import type { PortfolioCategory } from '@/types';
 
 // Solo se publican las categorías que ya tienen proyectos.
@@ -21,9 +22,10 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Proyectos', href:
 ---
 
 <BaseLayout
-  title={`Proyectos ${category.title.toLowerCase()} en RD`}
-  description={`${category.intro} Proyectos de Tenax Construction en la República Dominicana.`}
+  title={category.seoTitle}
+  description={fitDescription(`${category.intro} Proyectos de Tenax Construction en la República Dominicana.`)}
   breadcrumbs={breadcrumbs}
+  pageType="CollectionPage"
 >
   <section class="bg-white px-[20px] pt-[32px] pb-[64px]">
     <div class="mx-auto max-w-[1200px]">

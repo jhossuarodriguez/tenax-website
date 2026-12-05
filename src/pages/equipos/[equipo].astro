@@ -3,7 +3,8 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
 import ProjectTile from '@/components/projects/ProjectTile.astro';
-import { equipmentPage } from '@/data/equipment';
+import { equipmentPage, servicesForMachine } from '@/data/equipment';
+import { fitDescription } from '@/lib/seo';
 import type { Machine } from '@/types';
 
 const { machines } = equipmentPage.machinery;
@@ -33,10 +34,16 @@ const related = [...others.filter((m) => m.category === machine.category), ...ot
   RELATED_LIMIT,
 );
 const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Equipos', href: '/equipos/' }, { label: name }];
-const description = `Ficha técnica de ${name} (${sheet.category.toLowerCase()}): características, especificaciones de referencia y aplicaciones en obra.`;
+const usedIn = servicesForMachine(machine);
+// La descripción solo promete aplicaciones en obra si la ficha las tiene.
+const description = fitDescription(
+  `Ficha técnica de ${name} (${sheet.category.toLowerCase()}) de la flota de Tenax Construction: características y especificaciones${
+    sheet.applications.length > 0 ? ' y aplicaciones en obra' : ''
+  }.`,
+);
 ---
 
-<BaseLayout title={`${name}: ficha técnica`} description={description} breadcrumbs={breadcrumbs}>
+<BaseLayout title={name} description={description} breadcrumbs={breadcrumbs} pageImage={{ src: image.fullSrc ?? image.src, alt: image.alt }}>
   <!--
     Ficha técnica de una máquina (Canva, págs. 32–37), con el diseño de la página de un proyecto: portada grafito con
     el nombre y la foto con corte diagonal y franja naranja; debajo, los datos clave a la izquierda y las tablas y las
@@ -141,6 +148,26 @@ const description = `Ficha técnica de ${name} (${sheet.category.toLowerCase()})
                     <li class="flex gap-[12px] text-[1.02rem] leading-[1.55] text-body">
                       <span class="text-brand" aria-hidden="true">→</span>
                       {a}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+
+          {
+            usedIn.length > 0 && (
+              <div data-reveal class="mt-[32px]">
+                <h2 class="mb-[14px] text-[clamp(1.2rem,2.2vw,1.45rem)] leading-[1.35] font-semibold text-brand-dark">Servicios en los que trabaja</h2>
+                <ul class="flex flex-wrap gap-[8px]">
+                  {usedIn.map((s) => (
+                    <li>
+                      <a
+                        href={`/servicios/${s.slug}/`}
+                        class="inline-flex min-h-[44px] items-center rounded-[3px] border border-[#dddddd] px-[14px] text-[0.95rem] text-ink hover:border-brand hover:text-brand-dark"
+                      >
+                        {s.title}
+                      </a>
                     </li>
                   ))}
                 </ul>

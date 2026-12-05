@@ -3,37 +3,45 @@ import { obraPhotos, obraThumb, type ObraPhotoId } from '@/data/obras';
 import { getService } from '@/data/services';
 
 /** Categorías del portafolio, en el orden del menú de Proyectos definido por Tenax. */
-const categorySeeds: Record<PortfolioCategoryId, { title: string; intro: string }> = {
+const categorySeeds: Record<PortfolioCategoryId, { title: string; seoTitle: string; intro: string }> = {
   industrial: {
     title: 'Industrial',
+    seoTitle: 'Proyectos industriales en RD',
     intro: 'Naves, cimentaciones, movimientos de tierras y obras civiles para plantas y espacios de producción.',
   },
   comercial: {
     title: 'Comercial',
+    seoTitle: 'Proyectos comerciales en RD',
     intro: 'Naves y edificaciones para el comercio, con estructuras metálicas, reforzamientos y obras de hormigón.',
   },
   energia: {
     title: 'Energía',
+    seoTitle: 'Obras para parques fotovoltaicos en RD',
     intro: 'Movimiento de tierras, caminos, drenaje, obras civiles y vallado para parques fotovoltaicos.',
   },
   'institucional-educativo': {
     title: 'Institucional y Educativo',
+    seoTitle: 'Proyectos institucionales y educativos',
     intro: 'Cubiertas y estructuras metálicas para escuelas y espacios comunitarios.',
   },
   residencial: {
     title: 'Residencial',
+    seoTitle: 'Proyectos residenciales en RD',
     intro: 'Preparación del terreno e infraestructura para nuevos desarrollos residenciales.',
   },
   agroindustrial: {
     title: 'Agroindustrial',
+    seoTitle: 'Proyectos agroindustriales en RD',
     intro: 'Naves e infraestructura para el acopio, la operación y la exportación de productos agrícolas.',
   },
   'logistica-almacenamiento': {
     title: 'Logística y Almacenamiento',
+    seoTitle: 'Proyectos de logística y almacenamiento',
     intro: 'Naves de almacenaje, pavimentos, control de acceso y oficinas para puertos y centros logísticos.',
   },
   puentes: {
     title: 'Infraestructura vial y puentes',
+    seoTitle: 'Puentes y obras viales en RD',
     intro: 'Puentes alcantarillados y obras de drenaje para el paso vehicular sobre cauces.',
   },
 };
@@ -49,6 +57,8 @@ interface ProjectSeed {
   category: PortfolioCategoryId;
   /** Slug del servicio: es el "tipo de obra" de la ficha. */
   servicio: string;
+  /** Título de la pestaña, sin la marca: corto y con lugar, para no competir con la página del servicio. */
+  seoTitle: string;
   /** Sin título ni ubicación se usan los de la portada en obras.ts. */
   title?: string;
   location?: string;
@@ -70,6 +80,7 @@ const seeds: ProjectSeed[] = [
   // Residencial
   {
     slug: 'silver-beach',
+    seoTitle: 'Movimiento de tierras Silver Beach, Las Terrenas',
     category: 'residencial',
     servicio: 'movimiento-tierra',
     title: 'Silver Beach',
@@ -94,6 +105,7 @@ const seeds: ProjectSeed[] = [
   // Energía
   {
     slug: 'parque-fotovoltaico-mata-de-palma',
+    seoTitle: 'Drenaje del parque fotovoltaico Mata de Palma',
     category: 'energia',
     servicio: 'cunetas',
     title: 'Obras de arte y drenaje en el parque fotovoltaico Mata de Palma',
@@ -103,6 +115,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'parque-fotovoltaico-calabaza',
+    seoTitle: 'Caminos del parque fotovoltaico Calabaza',
     category: 'energia',
     servicio: 'movimiento-tierra',
     title: 'Obras viales: caminos de tierra en el parque fotovoltaico Calabaza, fase I',
@@ -111,6 +124,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'parque-fotovoltaico-sabana-de-la-mar',
+    seoTitle: 'Obras para parque fotovoltaico en Sabana de la Mar',
     category: 'energia',
     servicio: 'vallado-perimetral',
     title: 'Canalización eléctrica, obras civiles y vallado metálico para el parque fotovoltaico de una planta agroindustrial',
@@ -120,6 +134,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'parque-fotovoltaico-san-pedro-de-macoris',
+    seoTitle: 'Parque fotovoltaico en San Pedro de Macorís',
     category: 'energia',
     servicio: 'movimiento-tierra',
     title: 'Movimiento de tierras y obras civiles para parque fotovoltaico, con vallado metálico y bases para paneles solares',
@@ -132,6 +147,7 @@ const seeds: ProjectSeed[] = [
   {
     // Canva, pág. 30: textos y datos leídos de la miniatura del diseño.
     slug: 'armadura-edificio-corporativo-punta-cana',
+    seoTitle: 'Armadura de edificio corporativo en Punta Cana',
     category: 'comercial',
     servicio: 'hormigon-armado',
     title: 'Armadura estructural de edificio corporativo y comercial',
@@ -155,6 +171,7 @@ const seeds: ProjectSeed[] = [
   {
     // Texto de la ficha técnica de Tenax; la portada se mantiene.
     slug: 'nave-comercial-ceramitejas-villa-mella',
+    seoTitle: 'Nave comercial Ceramitejas II, Villa Mella',
     category: 'comercial',
     servicio: 'naves-industriales',
     title: 'Nave industrial para uso comercial Ceramitejas II',
@@ -184,6 +201,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'nave-comercial-supermercado-villa-mella',
+    seoTitle: 'Nave para supermercado en Villa Mella',
     category: 'comercial',
     servicio: 'naves-industriales',
     title: 'Nave industrial para uso comercial: Supermercado Cariñoso Villa Mella 2',
@@ -194,6 +212,7 @@ const seeds: ProjectSeed[] = [
   {
     // Canva, pág. 31: texto de la captura de Tenax; el cierre se leyó de la miniatura del diseño.
     slug: 'escalera-emergencia',
+    seoTitle: 'Escalera de emergencia, Av. Abraham Lincoln',
     category: 'comercial',
     servicio: 'estructura-metalica',
     title: 'Escalera de emergencia y reforzamiento estructural de torre corporativa',
@@ -228,6 +247,8 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'showroom',
+    seoTitle: 'Marquesina metálica para showroom',
+    title: 'Marquesina metálica para showroom de vehículos',
     category: 'comercial',
     servicio: 'estructura-metalica',
     body: ['Marquesina de estructura metálica reticulada para exhibir y proteger los vehículos en la entrada de un showroom.'],
@@ -236,6 +257,7 @@ const seeds: ProjectSeed[] = [
   {
     // Canva, pág. 32: texto de la captura de Tenax.
     slug: 'retrofit',
+    seoTitle: 'Retrofit de torre corporativa en Santo Domingo',
     category: 'comercial',
     servicio: 'retrofit',
     title: 'Reforzamiento estructural (Retrofit) de torre corporativa',
@@ -265,6 +287,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'envarillado-losa',
+    seoTitle: 'Envarillado y vaciado de losa, Santo Domingo',
     category: 'comercial',
     servicio: 'hormigon-armado',
     body: ['Encofrado de madera, armado del acero de refuerzo y vaciado de la losa de una caja de ascensor en la azotea de un edificio.'],
@@ -272,6 +295,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'base-pavimento-hormigon',
+    seoTitle: 'Base para pavimento de hormigón',
     category: 'comercial',
     servicio: 'pavimentos',
     title: 'Preparación de base para pavimento de hormigón',
@@ -280,6 +304,8 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'garita-seguridad',
+    seoTitle: 'Garita de vigilancia para parqueo',
+    title: 'Garita de vigilancia en el acceso a un parqueo',
     category: 'comercial',
     servicio: 'control-acceso',
     body: ['Garita de vigilancia con ventanales en la entrada de un parqueo, con baranda metálica en el acceso peatonal.'],
@@ -289,6 +315,7 @@ const seeds: ProjectSeed[] = [
   // Logística y almacenamiento
   {
     slug: 'container-yard-haina',
+    seoTitle: 'Container yard de 10,000 m² en Haina',
     category: 'logistica-almacenamiento',
     servicio: 'pavimentos',
     title: 'Container yard: pavimento de 10,000 m²',
@@ -299,6 +326,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'garita-control-acceso-caucedo',
+    seoTitle: 'Garita metálica de control de acceso, Caucedo',
     category: 'logistica-almacenamiento',
     servicio: 'control-acceso',
     title: 'Estructura metálica para garita de control de acceso y seguridad en instalaciones de importación y exportación',
@@ -308,6 +336,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'contenedor-oficina-caucedo',
+    seoTitle: 'Izaje de contenedor oficina en Caucedo',
     category: 'logistica-almacenamiento',
     servicio: 'estructura-metalica',
     title: 'Izaje y colocación de contenedor acondicionado como oficina',
@@ -317,6 +346,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'bodega-importacion-temporal-caucedo',
+    seoTitle: 'Nave de importación temporal en Caucedo',
     category: 'logistica-almacenamiento',
     servicio: 'naves-industriales',
     title: 'Nave industrial para bodega de importación temporal',
@@ -326,6 +356,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'bodega-almacenamiento-temporal-caucedo',
+    seoTitle: 'Nave de almacenamiento temporal en Caucedo',
     category: 'logistica-almacenamiento',
     servicio: 'naves-industriales',
     title: 'Nave industrial para bodega de almacenamiento temporal',
@@ -335,6 +366,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'adoquines-parqueo-haina',
+    seoTitle: 'Adoquines en parqueo portuario de Haina',
     category: 'logistica-almacenamiento',
     servicio: 'pavimentos',
     title: 'Pavimentación con adoquines en parqueo de oficinas portuarias',
@@ -344,6 +376,8 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'porton-acceso',
+    seoTitle: 'Portón de acceso metálico, Navieras Haina',
+    title: 'Portón y verja metálica de acceso',
     category: 'logistica-almacenamiento',
     servicio: 'control-acceso',
     body: ['Portón y verja metálica de barrotes en el acceso de un edificio de oficinas.'],
@@ -353,6 +387,7 @@ const seeds: ProjectSeed[] = [
   // Industrial
   {
     slug: 'nave-industrial',
+    seoTitle: 'Naves industriales de acero llave en mano',
     category: 'industrial',
     servicio: 'naves-industriales',
     body: [
@@ -363,6 +398,7 @@ const seeds: ProjectSeed[] = [
   {
     // Canva, pág. 28: texto de la captura de Tenax; las fotos se mantienen.
     slug: 'nave-fabrica-plasticos',
+    seoTitle: 'Nave metálica de dos niveles, Santo Domingo Oeste',
     category: 'industrial',
     servicio: 'naves-industriales',
     title: 'Nave metálica industrial de dos niveles',
@@ -392,6 +428,8 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'movimiento-tierra',
+    seoTitle: 'Excavación y relleno de explanadas',
+    title: 'Excavación, transporte y relleno de explanadas',
     category: 'industrial',
     servicio: 'movimiento-tierra',
     body: ['Excavación, carga y transporte de material con excavadoras y camiones volteo, y relleno de explanadas para nuevas obras.'],
@@ -399,6 +437,8 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'movimiento-tierra-pavimento',
+    seoTitle: 'Subrasante para pavimento de hormigón',
+    title: 'Preparación de subrasante para pavimento de hormigón',
     category: 'industrial',
     servicio: 'movimiento-tierra',
     body: ['Retiro del material inadecuado y preparación de la subrasante para un pavimento de hormigón.'],
@@ -407,6 +447,7 @@ const seeds: ProjectSeed[] = [
   {
     // Canva, pág. 32: pasa de Industrial a Comercial, con portada nueva y el texto de la captura de Tenax.
     slug: 'nivelacion-terreno',
+    seoTitle: 'Nivelación de terreno comercial en Santiago',
     category: 'comercial',
     servicio: 'movimiento-tierra',
     title: 'Adecuación y nivelación de terreno para instalaciones comerciales',
@@ -433,6 +474,8 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'colocacion-hormigon',
+    seoTitle: 'Vaciado de hormigón sobre acero de refuerzo',
+    title: 'Vaciado de hormigón sobre acero de refuerzo',
     category: 'industrial',
     servicio: 'hormigon-armado',
     body: ['Colocación del hormigón desde el camión hormigonera, extendido y nivelación de franjas sobre acero de refuerzo.'],
@@ -442,6 +485,7 @@ const seeds: ProjectSeed[] = [
     // Canva, pág. 29: texto leído de la miniatura del diseño (borrosa). PENDIENTE: confirmar cifras y el modelo de la
     // geomalla con Tenax.
     slug: 'muro-contencion-ab',
+    seoTitle: 'Muro AB Wall, Km 13 de la Autopista Duarte',
     category: 'industrial',
     servicio: 'muros-contencion',
     title: 'Muro de contención mediante sistema AB Wall',
@@ -469,6 +513,8 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'cunetas',
+    seoTitle: 'Cunetas de hormigón para drenaje de camino',
+    title: 'Cunetas de hormigón con malla de refuerzo',
     category: 'industrial',
     servicio: 'cunetas',
     body: ['Cunetas de hormigón con malla de refuerzo a lo largo de un camino, para recoger y desviar el agua de lluvia.'],
@@ -476,6 +522,8 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'vallado-perimetral',
+    seoTitle: 'Cerca de malla ciclónica en Baní, Peravia',
+    title: 'Cerca perimetral de malla ciclónica',
     category: 'industrial',
     servicio: 'vallado-perimetral',
     body: ['Cerca de malla ciclónica galvanizada con alambre de púas sobre postes metálicos a lo largo del perímetro y del camino de acceso.'],
@@ -487,6 +535,7 @@ const seeds: ProjectSeed[] = [
     // Canva, pág. 37: texto de la captura de Tenax. La portada se mantiene; la panorámica va a todo el ancho y la otra
     // vista aérea antes de la foto del montaje.
     slug: 'nave-acopio-mango-bani',
+    seoTitle: 'Nave de empaque de mangos en Baní',
     category: 'agroindustrial',
     servicio: 'naves-industriales',
     title: 'Estructura metálica para nave de empaque de mangos',
@@ -522,6 +571,7 @@ const seeds: ProjectSeed[] = [
   // Institucional y educativo
   {
     slug: 'techo-tijerillas-escuela',
+    seoTitle: 'Techo de tijerillas para comedor escolar',
     category: 'institucional-educativo',
     servicio: 'estructura-metalica',
     body: ['Cubierta del comedor de una escuela sobre tijerillas de tubo de acero, que cubren todo el salón sin columnas intermedias.'],
@@ -530,6 +580,7 @@ const seeds: ProjectSeed[] = [
   {
     // Proyecto comercial, no educativo (corrección de Tenax).
     slug: 'techo-policarbonato',
+    seoTitle: 'Techo de policarbonato con arcos metálicos',
     category: 'comercial',
     servicio: 'estructura-metalica',
     body: [
@@ -539,6 +590,7 @@ const seeds: ProjectSeed[] = [
   },
   {
     slug: 'cancha-boveda-tubular',
+    seoTitle: 'Cancha de baloncesto con bóveda tubular',
     category: 'institucional-educativo',
     servicio: 'estructura-metalica',
     body: ['Cancha de baloncesto cubierta por una bóveda de estructura tubular de acero.'],
@@ -549,6 +601,7 @@ const seeds: ProjectSeed[] = [
   {
     // Canva, pág. 26: textos y datos leídos de la miniatura del diseño. PENDIENTE: la tabla "Datos técnicos adicionales".
     slug: 'puente-arroyo-cachon',
+    seoTitle: 'Puente sobre el Arroyo Cachón, Santo Domingo Este',
     category: 'puentes',
     servicio: 'puentes-alcantarillados',
     title: 'Puente sobre el Arroyo Cachón',
@@ -575,6 +628,7 @@ const seeds: ProjectSeed[] = [
   {
     // Canva, pág. 27: texto de la captura de Tenax; portada, foto aérea y proceso constructivo se mantienen.
     slug: 'puente-alcantarillado',
+    seoTitle: 'Cruce vehicular y alcantarillado en El Soco',
     category: 'puentes',
     servicio: 'puentes-alcantarillados',
     title: 'Cruce vehicular y alcantarillado – El Soco',
@@ -632,6 +686,7 @@ export const portfolio: PortfolioProject[] = seeds.map((p) => {
     href: `${category.href}${p.slug}/`,
     category,
     title,
+    seoTitle: p.seoTitle,
     location,
     service: { title: service.title, href: `/servicios/${service.slug}/` },
     summary: p.lead ?? p.body[0],

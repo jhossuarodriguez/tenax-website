@@ -6,6 +6,7 @@ import ProjectTile from '@/components/projects/ProjectTile.astro';
 import Lightbox from '@/components/projects/Lightbox.astro';
 import { coverSrcset } from '@/data/obras';
 import { portfolio } from '@/data/portfolio';
+import { fitDescription, sentences } from '@/lib/seo';
 import type { PortfolioProject } from '@/types';
 
 export const getStaticPaths = (() =>
@@ -36,10 +37,14 @@ const breadcrumbs = [
   { label: category.title, href: category.href },
   { label: project.title },
 ];
-const seoTitle = project.location ? `${project.title}, ${project.location}` : project.title;
+// La ubicación se añade a la descripción solo si el resumen no la menciona ya.
+const city = project.location?.split(',')[0].trim();
+const seoDescription = fitDescription(
+  city && project.summary.includes(city) ? sentences(project.summary, 'Obra de Tenax Construction') : sentences(project.summary, place),
+);
 ---
 
-<BaseLayout title={seoTitle} description={`${project.summary} ${place}.`} breadcrumbs={breadcrumbs}>
+<BaseLayout title={project.seoTitle} description={seoDescription} breadcrumbs={breadcrumbs} pageImage={{ src: cover.fullSrc ?? cover.src, alt: cover.alt }}>
   <!-- Portada: título y ubicación sobre grafito, foto de gran formato con corte diagonal y franja naranja. -->
   <section class="bg-white">
     <div class="relative grid bg-ink md:min-h-[440px] md:grid-cols-[minmax(0,38%)_1fr]">

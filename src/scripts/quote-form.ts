@@ -172,6 +172,8 @@ document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form)
       showError(result.message);
       return;
     }
+    // Conversión para Google Analytics (si está activo; ver Analytics.astro).
+    window.gtag?.('event', 'generate_lead', { form_id: form.id || 'cotizacion', project_type: String(formData.get('tipoProyecto') ?? '') });
     const success = form.parentElement?.querySelector<HTMLElement>('[data-contact-success]');
     form.reset();
     form.hidden = true;

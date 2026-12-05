@@ -7,7 +7,7 @@ import { equipmentPage } from '@/data/equipment';
 const { seo, breadcrumbs, machinery, byService } = equipmentPage;
 ---
 
-<BaseLayout title={seo.title} description={seo.description} breadcrumbs={breadcrumbs}>
+<BaseLayout title={seo.title} description={seo.description} breadcrumbs={breadcrumbs} pageType="CollectionPage">
   <!-- Sin encabezado: la página empieza en la maquinaria, cuyo título es el principal (h1). -->
   <MachinerySection data={machinery} />
   <EquipmentByService data={byService} />

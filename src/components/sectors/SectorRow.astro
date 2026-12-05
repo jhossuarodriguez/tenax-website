@@ -80,5 +80,19 @@ const badgeClass: Record<SectorBadgeVariant, string> = {
         ))
       }
     </ul>
+
+    {
+      sector.links.length > 0 && (
+        <ul class="mt-[22px] flex flex-wrap gap-x-[24px] gap-y-[4px]">
+          {sector.links.map((l) => (
+            <li>
+              <a href={l.href} class="inline-flex min-h-[44px] items-center gap-[8px] font-display text-[0.9rem] tracking-[0.04em] text-brand-dark uppercase hover:text-brand">
+                {l.label} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </section>

@@ -107,9 +107,19 @@ const navNumber = (i: number): string => String(i + 1).padStart(2, '0');
           <img src={site.logo.src} alt={site.logo.alt} width={site.logo.width} height={site.logo.height} class="h-[44px] w-auto" />
         </picture>
       </a>
+      <div class="flex items-center gap-[10px]">
+      <!-- Llamada directa: en móvil el botón de cotización queda dentro del menú. -->
+      <a
+        href={`tel:${site.contact.phoneHref}`}
+        class="inline-flex h-[44px] items-center gap-[8px] rounded-[3px] bg-brand px-[14px] text-[14px] font-medium text-white hover:bg-brand-dark hover:text-white"
+        aria-label={`Llamar a Tenax Construction: ${site.contact.phone}`}
+      >
+        <Icon name="phone" size={18} />
+        <span>Llamar</span>
+      </a>
       <button
         type="button"
-        class="group grid size-[42px] place-items-center rounded-[2px] bg-white/10 text-white"
+        class="group grid size-[44px] place-items-center rounded-[2px] bg-white/10 text-white"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Abrir menú"
@@ -118,6 +128,7 @@ const navNumber = (i: number): string => String(i + 1).padStart(2, '0');
         <Icon name="menu" size={20} class="group-aria-expanded:hidden" />
         <Icon name="close" size={20} class="hidden group-aria-expanded:block" />
       </button>
+      </div>
     </div>
 
     <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink pb-[20px]" data-menu-panel>

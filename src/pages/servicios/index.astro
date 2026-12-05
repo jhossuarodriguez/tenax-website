@@ -8,7 +8,7 @@ import { services, servicesPage } from '@/data/services';
 const { seo, hero, heading, intro } = servicesPage;
 ---
 
-<BaseLayout title={seo.title} description={seo.description} breadcrumbs={hero.breadcrumbs}>
+<BaseLayout title={seo.title} description={seo.description} breadcrumbs={hero.breadcrumbs} pageType="CollectionPage">
   <PageBanner banner={hero} />
 
   <section class="bg-surface-alt px-[20px] pt-[32px] pb-[60px]">

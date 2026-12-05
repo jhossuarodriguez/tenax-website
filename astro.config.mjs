@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import { lastmodFor } from './src/lib/lastmod.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,7 +14,16 @@ export default defineConfig({
   trailingSlash: 'always',
   // Las páginas siguen siendo estáticas; el adaptador solo hace falta para /api/cotizacion (prerender = false).
   adapter: vercel(),
-  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/404') })],
+  integrations: [
+    sitemap({
+      filter: (page) => !new URL(page).pathname.startsWith('/404'),
+      // lastmod sale del último commit que tocó los archivos de cada sección (src/lib/lastmod.mjs).
+      serialize: (item) => {
+        const lastmod = lastmodFor(item.url);
+        return lastmod ? { ...item, lastmod } : item;
+      },
+    }),
+  ],
   devToolbar: { enabled: false },
   vite: {
     plugins: [tailwindcss()]

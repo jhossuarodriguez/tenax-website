@@ -5,14 +5,17 @@ import { categories } from '@/data/portfolio';
 /** Configuración global: navegación, contacto y redes de Tenax Construction. */
 export const site: SiteConfig = {
   name: 'Tenax Construction',
+  shortName: 'Tenax',
   description: 'Constructora dominicana experta en administración, construcción y supervisión de obras civiles y naves industriales.',
   ogImage: '/images/tenax/og-default.jpg',
   business: {
     legalName: 'Tenax Construction SRL',
     streetAddress: 'Av. 27 de Febrero, Esq. Calle el Seminario #261, Plaza Comercial APH, 3er Piso, Local 15, Ensanche Piantini',
     locality: 'Santo Domingo',
+    postalCode: '10127',
+    region: 'Distrito Nacional',
     country: 'DO',
-    geo: { latitude: 18.465466, longitude: -69.9316248 },
+    geo: { latitude: 18.4651023, longitude: -69.9319394 },
     openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
     foundingYear: 2012,
   },
@@ -63,11 +66,12 @@ export const site: SiteConfig = {
     address: 'Av. 27 de Febrero, Esq. Calle el Seminario #261, Plaza Comercial APH, 3er Piso, Local 15, Ensanche Piantini, Santo Domingo',
     phone: '+1 (809) 898-6028',
     phoneHref: '+18098986028',
-    email: 'tenaxconstructionsrl@gmail.com',
+    email: 'cotizaciones@tenaxconstruction.com.do',
     whatsapp: 'https://wa.me/18098986028',
     hours: 'Lun - Vie: 9:00 AM - 6:00 PM',
     mapsUrl: 'https://maps.app.goo.gl/sa4gHQfY2zJr4QbFA',
-    mapEmbedUrl: 'https://maps.google.com/maps?q=18.465466,-69.9316248&z=16&ie=UTF8&iwloc=&output=embed',
+    googleProfileUrl: 'https://maps.google.com/?cid=3083040875755232684',
+    mapEmbedUrl: 'https://maps.google.com/maps?q=18.4651023,-69.9319394&z=16&ie=UTF8&iwloc=&output=embed',
   },
   socials: [
     { network: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/Tnaxconstruction' },

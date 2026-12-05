@@ -14,7 +14,8 @@ import Icon from '@/components/ui/Icon.astro';
   <span class="grid size-[54px] place-items-center rounded-full bg-black text-white shadow-[0_4px_14px_rgba(0,0,0,0.25)] transition-transform group-hover:scale-105">
     <Icon name="chat" size={28} />
   </span>
-  <span class="rounded-[6px] bg-white px-[16px] py-[4px] text-[16px] leading-[27px] shadow-[0_2px_8px_rgba(0,0,0,0.18)]">
+  <!-- En móvil solo el icono: la etiqueta tapaba los títulos de las secciones. -->
+  <span class="hidden rounded-[6px] bg-white px-[16px] py-[4px] text-[16px] leading-[27px] shadow-[0_2px_8px_rgba(0,0,0,0.18)] tablet:inline">
     Escríbenos
   </span>
 </a>
